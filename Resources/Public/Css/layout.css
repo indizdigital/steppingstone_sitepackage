@@ -1871,6 +1871,9 @@ code.hljs {
   .-mx-5 {
     margin-inline: calc(var(--spacing) * -5);
   }
+  .-mx-20 {
+    margin-inline: calc(var(--spacing) * -20);
+  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -3658,12 +3661,6 @@ code.hljs {
   .placeholder\:text-\[\#d9d9d9\] {
     &::placeholder {
       color: #d9d9d9;
-    }
-  }
-  .after\:bg-blue {
-    &::after {
-      content: var(--tw-content);
-      background-color: var(--color-blue);
     }
   }
   .after\:bg-white {
@@ -7013,7 +7010,7 @@ figure.table {
     padding-top: calc(var(--spacing) * 12);
   }
 }
-.frame-type-ndz_onboardingteaser, .frame-type-ndz_carousel, .frame-type-insights_tease {
+.frame-type-ndz_onboardingteaser, .frame-type-ndz_carousel, .frame-type-insights_tease, .frame-type-ndz_consultation, .frame-type-products_ailistshort {
   margin-inline: calc(var(--spacing) * -5);
   @media (width >= 48rem) {
     margin-inline: calc(var(--spacing) * -10);

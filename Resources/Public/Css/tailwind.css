@@ -562,7 +562,9 @@ figure.table {
 }
 .frame-type-ndz_onboardingteaser,
 .frame-type-ndz_carousel,
-.frame-type-insights_tease {
+.frame-type-insights_tease,
+.frame-type-ndz_consultation,
+.frame-type-products_ailistshort {
     @apply -mx-5 md:-mx-10 lg:-mx-20;
 }
 .frame-type-insights_tease,
