@@ -24,6 +24,9 @@
             <trans-unit id="discover">
                 <source>Discover now</source>
             </trans-unit>
+            <trans-unit id="bookconsultation">
+                <source>Book an initial consultation</source>
+            </trans-unit>
             <trans-unit id="mobileAbbr">
                 <source>M</source>
             </trans-unit>

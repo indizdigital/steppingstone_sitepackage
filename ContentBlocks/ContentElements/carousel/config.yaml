@@ -40,7 +40,11 @@ fields:
         type: File
         label: Icon
         maxitems: 1
-        allowed: common-image-types
+        allowed: common-image-types 
+      - identifier: record_select
+        type: Relation
+        label: Members
+        allowed: 'tx_ndz_teammember, tx_ndz_consulting'
       - identifier: button
         type: Palette
         fields:

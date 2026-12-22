@@ -1,0 +1,94 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+    xmlns:ndz="http://typo3.org/ns/IndizDigitalGmbh/SteppingStoneSitePackage/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+<f:section name="Main">
+    <div id="gespraech" class="max-w-[1440px] mx-auto bg-lightblue text-blue">
+        <div class="grid grid-cols-1 gap-y-8 items-center px-5 py-8 md:px-10 md:py-12 lg:grid-cols-12 lg:gap-x-6 lg:px-20">
+            <!-- Text: 6 of 12 columns -->
+            <div class="min-w-0 lg:col-span-6">
+                <f:if condition="{data.subheader}">
+                    <p class="mb-3 text-lg font-extrabold text-[#f9ae0e]">{data.subheader}</p>
+                </f:if>
+                <f:if condition="{data.header}">
+                    <h2 class="ndz-headline-large max-w-[760px]"><ndz:format.inlineText value="{data.header}" /></h2>
+                </f:if>
+                <f:if condition="{data.text}">
+                    <p class="ndz-rte-lead font-bold mt-5 max-w-[640px]"><ndz:format.inlineText value="{data.text}" /></p>
+                </f:if>
+
+                <!-- Checklist -->
+                <f:if condition="{data.checklist}">
+                    <ul class="flex flex-col gap-2.5 mt-6 text-lg font-bold">
+                        <f:for each="{data.checklist}" as="item">
+                            <li class="flex items-center gap-2.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 shrink-0 text-[#3a574b]" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M8.2 12.3l2.6 2.6 5-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                {item.text}
+                            </li>
+                        </f:for>
+                    </ul>
+                </f:if>
+
+                <!-- Contact person -->
+                <f:if condition="{data.person_name} || {data.person_text}">
+                    <p class="mt-6 max-w-[640px] text-lg">
+                        <f:if condition="{data.person_name}"><span class="block font-extrabold">{data.person_name}</span></f:if>
+                        <ndz:format.inlineText value="{data.person_text}" />
+                    </p>
+                </f:if>
+
+                <!-- CTA: custom link, else opens the contact form -->
+                <div class="flex flex-wrap gap-3 mt-8">
+                    <f:variable name="ctaIcon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17.12 16.13" class="fill-current w-[17px] shrink-0" aria-hidden="true"><path d="M16.42,16.13c-.09,0-.18-.02-.26-.05-.09-.03-.17-.09-.25-.16l-2.14-2.14H4.91c-.4,0-.73-.14-1.01-.42-.28-.28-.42-.61-.42-1.01v-1.67h9.11c.39,0,.73-.14,1-.41.28-.28.42-.61.42-1.01V3.49h1.67c.4,0,.73.14,1.01.42.28.28.42.61.42,1.01v10.5c0,.22-.07.4-.23.52-.15.13-.31.19-.48.19M1.43,9.4l1.39-1.39h8.53V1.43H1.43v7.97ZM.71,11.83c-.17,0-.33-.06-.49-.19-.15-.13-.22-.3-.22-.52V1.43c0-.4.14-.73.42-1.01.28-.28.61-.42,1.01-.42h9.92c.39,0,.73.14,1,.42.28.28.42.61.42,1.01v6.58c0,.39-.14.73-.42,1.01-.28.28-.61.42-1,.42H3.4l-2.19,2.18c-.08.08-.16.14-.25.17-.09.03-.17.05-.25.05M1.43,8.01V1.43v6.58Z"/></svg></f:variable>
+                    <f:variable name="ctaLabel"><f:if condition="{data.linktext}"><f:then>{data.linktext}</f:then><f:else><f:translate key="bookconsultation" extensionName="SteppingStoneSitePackage" /></f:else></f:if></f:variable>
+                    <f:if condition="{data.link.url}">
+                        <f:then>
+                            <f:link.typolink class="ndz-btn w-full justify-center gap-2.5 md:w-auto md:min-w-[200px]" parameter="{data.link}">
+                                <f:format.raw>{ctaIcon}</f:format.raw>{ctaLabel}
+                            </f:link.typolink>
+                        </f:then>
+                        <f:else>
+                            <!-- Opens the form below (consulting-form.js) -->
+                            <button type="button" class="ndz-btn w-full justify-center gap-2.5 md:w-auto md:min-w-[200px]" data-open-form aria-controls="erstgespraech" aria-expanded="false">
+                                <f:format.raw>{ctaIcon}</f:format.raw>{ctaLabel}
+                            </button>
+                        </f:else>
+                    </f:if>
+                </div>
+            </div>
+
+            <!-- Portrait: columns 7 to 12 -->
+            <f:if condition="{data.image}">
+                <div class="min-w-0 flex justify-start lg:col-start-7 lg:col-span-6">
+                    <f:for each="{data.image}" as="image">
+                        <f:image
+                            class="block w-full max-w-[280px] md:max-w-[400px] h-auto aspect-square object-contain select-none"
+                            image="{image}"
+                            width="800"
+                            fileExtension="webp"
+                            srcset="{f:uri.image(image:image, width:'280', fileExtension: 'webp')} 280w, {f:uri.image(image:image, width:'560', fileExtension: 'webp')} 560w, {f:uri.image(image:image, width:'800', fileExtension: 'webp')} 800w"
+                            sizes="(max-width:767px) 280px, 400px"
+                            loading="lazy"
+                            alt="{image.alternative}"
+                        />
+                    </f:for>
+                </div>
+            </f:if>
+        </div>
+    </div>
+
+    <!-- "Erstgespräch vereinbaren" form (EXT:products, plugin Consulting), only when the button opens it.
+         member: uid of the team member who receives the request (ProductController::consultingAction) -->
+    <f:if condition="!{data.link.url}">
+        <!-- record_select (maxitems 1) is a single record or a list of one, depending on the TYPO3 version -->
+        <f:variable name="memberUid" value="{data.record_select.uid}" />
+        <f:if condition="!{memberUid}"><f:variable name="memberUid" value="{data.record_select.0.uid}" /></f:if>
+        <f:cObject typoscriptObjectPath="lib.consultingForm" data="{member: memberUid}" />
+    </f:if>
+</f:section>
+</html>

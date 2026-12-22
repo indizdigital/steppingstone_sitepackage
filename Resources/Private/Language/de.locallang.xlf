@@ -30,6 +30,10 @@
                 <source>Discover now</source>
                 <target>Jetzt entdecken</target>
             </trans-unit>
+            <trans-unit id="bookconsultation">
+                <source>Book an initial consultation</source>
+                <target>Erstgespräch vereinbaren</target>
+            </trans-unit>
             <trans-unit id="mobileAbbr">
                 <source>M</source>
                 <target>M</target>

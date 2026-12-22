@@ -9,73 +9,81 @@
     <f:asset.script identifier="swiper" src="EXT:indiz-digital-gmbh/stepping-stone-site-package/Resources/Public/JavaScript/ndz-swiper.js"/>
     <!-- <f:asset.script identifier="stones" src="EXT:indiz-digital-gmbh/stepping-stone-site-package/Resources/Public/JavaScript/ndz-carousel.js"/> -->
     <!-- <ul class="js-carousel bg-blue/5" data-stone-base="{f:uri.resource(path: 'Images/Stones/', extensionName: 'SteppingStoneSitePackage')}"> -->
-    <div class="swiper bg-lightblue pb-12 has-[.swiper-pagination-lock]:pb-0" data-slides-per-view="1" data-space-between="0">
+    <div class="swiper relative max-w-[1440px] mx-auto bg-lightblue pb-11 has-[.swiper-pagination-lock]:pb-0" data-slides-per-view="1" data-space-between="0" aria-roledescription="carousel">
         <f:variable name="slideCount" value="{data.slides -> f:count()}" />
         <div class="swiper-wrapper">
-            <f:for each="{data.slides}" as="slide">
-                <div class="swiper-slide min-h-full px-5 pt-8 text-blue relative md:p-10 lg:px-20" role="region" aria-labelledby="aria-slide-title-{slide.uid}">
+            <f:for each="{data.slides}" as="slide" iteration="iter">
+                <div class="swiper-slide !h-auto text-blue" role="group" aria-roledescription="slide" aria-label="{iter.cycle} / {slideCount}" aria-labelledby="aria-slide-title-{slide.uid}">
                     <!-- <div class="js-carousel-stone absolute inset-5 pointer-events-none overflow-hidden" aria-hidden="true"></div> -->
-                    <div class="relative grid grid-cols-3 gap-5 sm:grid-cols-2">
-                        <div class="self-center space-y-2 col-span-2 sm:col-span-1">
+                    <div class="grid grid-cols-1 gap-y-8 items-center min-h-[480px] px-5 py-8 md:px-10 lg:grid-cols-12 lg:gap-x-6 lg:px-20">
+                        <!-- Text: 6 of 12 columns -->
+                        <div class="min-w-0 lg:col-span-6">
                             <h2 id="aria-slide-title-{slide.uid}" class="ndz-headline-large"><ndz:format.inlineText value="{slide.title}" /></h2>
                             <f:if condition="{slide.text}">
-                                <p class="ndz-rte-lead font-extrabold"><ndz:format.inlineText value="{slide.text}" /></p>
+                                <p class="ndz-rte-lead font-extrabold mt-4 max-w-[580px]"><ndz:format.inlineText value="{slide.text}" /></p>
                             </f:if>
-                            <div>
-                                <f:if condition="{slide.footer}">
-                                    <cite class="not-italic text-xs md:text-sm xl:text-base"><ndz:format.inlineText value="{slide.footer}" /></cite>
-                                </f:if>
-                                <f:if condition="{slide.link.url}">
-                                    <div class="col-span-2">
-                                        <f:link.typolink class="ndz-btn mt-5 md:mt-10" parameter="{slide.link}">
-                                            <f:if condition="{slide.linktext}">
-                                                <f:then>{slide.linktext}</f:then>
-                                                <f:else if="{slide.link.title}">{slide.link.title}</f:else>
-                                                <f:else><f:translate key="showmore" extensionName="SteppingStoneSitePackage" /></f:else>
-                                            </f:if>
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 17.14" class="fill-current w-4">
-                                                <path d="M18.72,10.11H1.54c-.44,0-.8-.15-1.1-.44s-.44-.66-.44-1.1.15-.8.44-1.1c.3-.3.66-.44,1.1-.44h17.18l-4.39-4.39c-.31-.31-.46-.67-.44-1.08s.16-.77.44-1.08C14.64.17,15,.01,15.43,0c.42-.01.79.13,1.1.44l7.05,7.05c.15.15.26.32.33.5s.1.37.1.58-.03.4-.1.58-.17.35-.33.5l-7.05,7.05c-.31.31-.67.46-1.1.44s-.79-.17-1.1-.48c-.28-.31-.43-.67-.44-1.08s.13-.77.44-1.08l4.39-4.39Z"/>
+                            <f:if condition="{slide.record_select} || {slide.link.url}">
+                                <div class="flex flex-wrap gap-3 mt-6">
+                                    <f:if condition="{slide.record_select}">
+                                        <!-- Primary CTA, only when a member is selected to the slide -->
+                                        <a href="#kontaktformular" class="ndz-btn w-full justify-center gap-2.5 md:w-auto md:min-w-[200px]">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17.12 16.13" class="fill-current w-[17px] shrink-0" aria-hidden="true">
+                                                <path d="M16.42,16.13c-.09,0-.18-.02-.26-.05-.09-.03-.17-.09-.25-.16l-2.14-2.14H4.91c-.4,0-.73-.14-1.01-.42-.28-.28-.42-.61-.42-1.01v-1.67h9.11c.39,0,.73-.14,1-.41.28-.28.42-.61.42-1.01V3.49h1.67c.4,0,.73.14,1.01.42.28.28.42.61.42,1.01v10.5c0,.22-.07.4-.23.52-.15.13-.31.19-.48.19M1.43,9.4l1.39-1.39h8.53V1.43H1.43v7.97ZM.71,11.83c-.17,0-.33-.06-.49-.19-.15-.13-.22-.3-.22-.52V1.43c0-.4.14-.73.42-1.01.28-.28.61-.42,1.01-.42h9.92c.39,0,.73.14,1,.42.28.28.42.61.42,1.01v6.58c0,.39-.14.73-.42,1.01-.28.28-.61.42-1,.42H3.4l-2.19,2.18c-.08.08-.16.14-.25.17-.09.03-.17.05-.25.05M1.43,8.01V1.43v6.58Z"/>
                                             </svg>
-                                        </f:link.typolink>
-                                    </div>
-                                </f:if>
-                            </div>
+                                            <f:translate key="bookconsultation" extensionName="SteppingStoneSitePackage" />
+                                        </a>
+                                    </f:if>
+                                    <f:if condition="{slide.link.url}">
+                                    <f:link.typolink class="ndz-btn w-full justify-center md:w-auto md:min-w-[200px] {f:if(condition: slide.record_select, then: 'ndz-btn-outline')}" parameter="{slide.link}">
+                                        <f:if condition="{slide.linktext}">
+                                            <f:then>{slide.linktext}</f:then>
+                                            <f:else if="{slide.link.title}">{slide.link.title}</f:else>
+                                            <f:else><f:translate key="showmore" extensionName="SteppingStoneSitePackage" /></f:else>
+                                        </f:if>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 17.14" class="fill-current w-4" aria-hidden="true">
+                                            <path d="M18.72,10.11H1.54c-.44,0-.8-.15-1.1-.44s-.44-.66-.44-1.1.15-.8.44-1.1c.3-.3.66-.44,1.1-.44h17.18l-4.39-4.39c-.31-.31-.46-.67-.44-1.08s.16-.77.44-1.08C14.64.17,15,.01,15.43,0c.42-.01.79.13,1.1.44l7.05,7.05c.15.15.26.32.33.5s.1.37.1.58-.03.4-.1.58-.17.35-.33.5l-7.05,7.05c-.31.31-.67.46-1.1.44s-.79-.17-1.1-.48c-.28-.31-.43-.67-.44-1.08s.13-.77.44-1.08l4.39-4.39Z"/>
+                                        </svg>
+                                    </f:link.typolink>
+                                    </f:if>
+                                </div>
+                            </f:if>
+                            <f:if condition="{slide.footer}">
+                                <cite class="block mt-6 not-italic text-xs md:text-sm xl:text-base"><ndz:format.inlineText value="{slide.footer}" /></cite>
+                            </f:if>
                         </div>
-                        <div class="sm:flex sm:items-start sm:justify-center">
-                            <div class="relative max-w-[380px]">
-                                <f:if condition="{slide.image}">
-                                    <f:for each="{slide.image}" as="image">
-                                        <f:image
-                                            class="object-contain w-full h-full"
-                                            image="{image}"
-                                            width="756c"
-                                            fileExtension="webp"
-                                            srcset="{f:uri.image(image:image, width:'250c', fileExtension: 'webp')} 250w, {f:uri.image(image:image, width:'500c', fileExtension: 'webp')} 500w, {f:uri.image(image:image, width:'756c', fileExtension: 'webp')} 756w"
-                                            sizes="(max-width:767px) 30vw, 380px"
-                                            loading="lazy"
-                                            alt="{image.alternative}"
-                                        />
-                                    </f:for>
-                                </f:if>
+                        <!-- Picture: columns 7 to 11, icon bubble overlapping bottom right -->
+                        <f:if condition="{slide.image}">
+                            <div class="relative w-full max-w-[300px] mx-auto mt-2 lg:col-start-7 lg:col-span-5 lg:max-w-[460px] lg:-mt-8">
+                                <f:for each="{slide.image}" as="image">
+                                    <f:image
+                                        class="block w-full aspect-square object-contain select-none"
+                                        image="{image}"
+                                        width="920c"
+                                        fileExtension="webp"
+                                        srcset="{f:uri.image(image:image, width:'300c', fileExtension: 'webp')} 300w, {f:uri.image(image:image, width:'600c', fileExtension: 'webp')} 600w, {f:uri.image(image:image, width:'920c', fileExtension: 'webp')} 920w"
+                                        sizes="(max-width:1023px) 300px, 460px"
+                                        loading="lazy"
+                                        alt="{image.alternative}"
+                                    />
+                                </f:for>
                                 <f:if condition="{slide.icon}">
-                                    <div class="absolute bottom-[2%] right-0 w-[34%] h-0 pb-[34%] bg-white text-blue rounded-full">
-                                        <span class="relative h-0 pb-[100%] bg-white rounded-full flex items-center justify-center">
-                                            <f:image image="{slide.icon.0}" class="absolute inset-0 fill-current size-full p-[20%] object-contain object-center" />
-                                        </span>
-                                    </div>
+                                    <span class="absolute left-[66%] top-[64%] w-[30%] aspect-square flex items-center justify-center rounded-full bg-white text-blue shadow-[0_4px_12px_rgba(0,18,128,0.14)]" aria-hidden="true">
+                                        <f:image image="{slide.icon.0}" class="w-[46%] h-auto object-contain" alt="" />
+                                    </span>
                                 </f:if>
                             </div>
-                        </div>
+                        </f:if>
                     </div>
                 </div>
             </f:for>
         </div>
-        <!-- If we need pagination -->
-        <div class="swiper-pagination"></div>
 
-        <!-- If we need navigation buttons -->
-        <div class="swiper-button-prev after:bg-white"></div>
-        <div class="swiper-button-next after:bg-white"></div>
+        <!-- Pagination: centred, 10px above the bottom edge -->
+        <div class="swiper-pagination !bottom-2.5"></div>
+
+        <!-- Navigation: white 48px circles, vertically centred, hidden on phones -->
+        <div class="swiper-button-prev !hidden md:!flex !size-12 !mt-0 -translate-y-1/2 !left-[clamp(8px,1.5vw,20px)] rounded-full bg-white after:bg-blue [&.swiper-button-disabled]:!opacity-0"></div>
+        <div class="swiper-button-next !hidden md:!flex !size-12 !mt-0 -translate-y-1/2 !right-[clamp(8px,1.5vw,20px)] rounded-full bg-white after:bg-blue [&.swiper-button-disabled]:!opacity-0"></div>
     </div>
 </f:section>
 </html>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="consultation">
+        <header/>
+        <body>
+            <trans-unit id="title">
+                <source>Initial consultation</source>
+            </trans-unit>
+            <trans-unit id="description">
+                <source>Headline, lead, checklist, contact person and call to action, with portrait.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

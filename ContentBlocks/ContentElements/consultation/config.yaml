@@ -1,0 +1,67 @@
+name: ndz/consultation
+typeName: ndz_consultation
+group: stepping-stone
+prefixFields: true
+prefixType: full
+basics:
+  - TYPO3/Appearance
+fields:
+  - identifier: header
+    type: Palette
+    label: Header
+    fields:
+    - identifier: subheader
+      useExistingField: true
+      label: Dachzeile
+    - identifier: header
+      useExistingField: true
+      type: Textarea
+    - identifier: header_layout
+      useExistingField: true
+      default: 100
+    - identifier: header_style
+      useExistingField: true
+      type: Select
+  - identifier: text
+    type: Textarea
+    label: Lead
+  - identifier: checklist
+    type: Collection
+    label: Checkliste
+    labelField: text
+    fields:
+      - identifier: text
+        type: Text
+        label: Punkt
+        required: true
+  - identifier: person
+    type: Palette
+    label: Ansprechperson
+    fields:
+    - identifier: record_select
+      type: Relation
+      label: Empfänger der Anfrage (Teammitglied)
+      description: Anfragen aus dem Formular gehen an die E-Mail-Adresse dieses Teammitglieds. Leer = info@stepping-stone.ch
+      allowed: tx_ndz_teammember
+      maxitems: 1
+    - identifier: person_name
+      type: Text
+      label: Name
+    - identifier: person_text
+      type: Textarea
+      label: Beschreibung
+    - identifier: image
+      type: File
+      label: Bild
+      maxitems: 1
+      allowed: common-image-types
+  - identifier: button
+    type: Palette
+    label: Button
+    fields:
+    - identifier: link
+      type: Link
+      label: Link (leer = Kontaktformular)
+    - identifier: linktext
+      type: Text
+      label: Linktext (leer = "Erstgespräch vereinbaren")
